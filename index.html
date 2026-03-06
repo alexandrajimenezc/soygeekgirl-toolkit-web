@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bash CLI Tutorial</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="mobile.css">
+    
+    <!-- Evitar error 404 de Favicon -->
+    <link rel="icon" href="data:;base64,iVBORw0KGgo=">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <!-- 
+    ========================================================================
+     ¡Felicidades! Has inspeccionado el código fuente. 🕵️‍♀️✨
+     Esto demuestra que tienes curiosidad y madera de Bug Hunter.
+     Aquí tienes tu recompensa por mirar bajo el capó:
+     
+     flag_{soy_geek_girl}
+    ========================================================================
+    -->
+    <div id="desktop">
+        <!-- APP SWITCHER DOCK -->
+        <nav id="dock">
+            <div class="lang-switcher">
+                <select id="lang-select" class="lang-select">
+                    <option value="es">ES</option>
+                    <option value="en">EN</option>
+                    <option value="fr">FR</option>
+                </select>
+            </div>
+            <button id="btn-terminal" class="dock-btn active">
+                <span class="icon">💻</span>
+                <span class="label" data-i18n="app.terminal">Terminal</span>
+            </button>
+            <button id="btn-wiki" class="dock-btn">
+                <span class="icon">📖</span>
+                <span class="label" data-i18n="app.bugbounty">Bug Bounty</span>
+            </button>
+            <button id="btn-wiki-hardware" class="dock-btn">
+                <span class="icon">📡</span>
+                <span class="label" data-i18n="app.hardware">Hardware Hacking</span>
+            </button>
+            <button id="btn-wiki-malware" class="dock-btn">
+                <span class="icon">🦠</span>
+                <span class="label" data-i18n="app.malware">Malware Analysis</span>
+            </button>
+            <button id="btn-dorks" class="dock-btn">
+                <span class="icon">🔍</span>
+                <span class="label" data-i18n="app.dorks">Google Dorks</span>
+            </button>
+            <button id="btn-toolkit" class="dock-btn">
+                <span class="icon">🧰</span>
+                <span class="label" data-i18n="app.toolkit">CyberToolkit</span>
+            </button>
+            <button id="btn-slider" class="dock-btn">
+                <span class="icon">🖼️</span>
+                <span class="label" data-i18n="app.gallery">Galería</span>
+            </button>
+        </nav>
+
+        <!-- TERMINAL APP -->
+        <div id="app-terminal" class="app-container active-app">
+        <!-- Sidebar: Tutorial Instructions -->
+        <aside id="tutorial-panel">
+            <header>
+                <h1 data-i18n="tutorial.title">Bash CLI Tutorial</h1>
+                <div class="level-indicator">
+                    <span data-i18n="tutorial.level">Nivel</span> 
+                    <select id="level-selector" class="level-select">
+                        <option value="1">1</option>
+                    </select>
+                </div>
+            </header>
+            <main id="lesson-content">
+                <div id="lesson-header-wrapper">
+                    <h2 id="lesson-title">Welcome to the CLI</h2>
+                </div>
+                <div id="lesson-description">
+                    <p>Loading...</p>
+                </div>
+            </main>
+            <footer>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+            </footer>
+        </aside>
+
+        <!-- Main Panel: Terminal Emulator -->
+        <main id="terminal-panel">
+            <div class="terminal-header">
+                <div class="mac-buttons">
+                    <span class="close"></span>
+                    <span class="minimize"></span>
+                    <span class="maximize"></span>
+                </div>
+                <div class="terminal-title">bash — 80x24</div>
+            </div>
+            <div id="terminal-body" class="terminal-body">
+                <div id="output-container"></div>
+                <div class="input-line">
+                    <span id="prompt" class="prompt"></span>
+                    <input type="text" id="cmd-input" autofocus autocomplete="off" spellcheck="false" />
+                </div>
+            </div>
+        </main>
+        </div> <!-- END TERMINAL APP -->
+
+        <!-- WIKI APP -->
+        <div id="app-wiki" class="app-container" style="display: none;">
+            <aside id="wiki-sidebar">
+                <header>
+                    <h2>Metodología</h2>
+                    <input type="text" id="wiki-search" data-i18n-placeholder="wiki.search" placeholder="Buscar notas...">
+                </header>
+                <div id="wiki-categories">
+                    <!-- Categories injected by app.js -->
+                </div>
+            </aside>
+            <main id="wiki-content">
+                <div id="wiki-body">
+                    <div class="wiki-welcome">
+                        <h1>Bienvenido al Hub de Bug Bounty</h1>
+                        <p>Selecciona una categoría en el menú izquierdo para leer tus apuntes.</p>
+                        <p>Los apuntes están renderizados directamente desde los archivos Markdown originales usando <code>marked.js</code>.</p>
+                    </div>
+                </div>
+            </main>
+        </div> <!-- END WIKI APP -->
+
+        <!-- DORKS APP -->
+        <div id="app-dorks" class="app-container" style="display: none;">
+            <div class="dorks-layout">
+                <header class="dorks-header">
+                    <h1 id="dorks-title">🔍 Reconocimiento con Google Dorks</h1>
+                    <p id="dorks-desc">Ingresa un dominio objetivo y haz clic en las tarjetas para ejecutar búsquedas letales.</p>
+                    <div class="dork-input-wrapper">
+                        <span class="dork-icon">🎯</span>
+                        <input type="text" id="dork-target" placeholder="Ejemplo: target.com" autocomplete="off" spellcheck="false" />
+                    </div>
+                </header>
+                <div class="dork-platforms">
+                    <button class="platform-btn active" data-platform="google"><span>🔍</span> Google</button>
+                    <button class="platform-btn" data-platform="shodan"><span>📡</span> Shodan</button>
+                    <button class="platform-btn" data-platform="censys"><span>🔵</span> Censys</button>
+                    <button class="platform-btn" data-platform="fofa"><span>🏆</span> FOFA</button>
+                    <button class="platform-btn" data-platform="github"><span>🐙</span> GitHub</button>
+                </div>
+                <main class="dorks-main">
+                    <div id="dorks-grid" class="dorks-grid">
+                        <!-- Las dorks se inyectan dinámicamente desde app.js -->
+                    </div>
+                </main>
+            </div>
+        </div> <!-- END DORKS APP -->
+
+        <!-- SLIDER APP -->
+        <div id="app-slider" class="app-container" style="display: none;">
+            <div class="slider-layout">
+                <header class="slider-header">
+                    <h1 id="slider-title" data-i18n="slider.title">🖼️ Galería Multimedia</h1>
+                    <p id="slider-desc" data-i18n="slider.desc">Explora el Glosario Cyber y las cURL Cards.</p>
+                    <div class="slider-tabs">
+                        <button class="slider-tab-btn active" data-type="glossary">Glosario Cyber</button>
+                        <button class="slider-tab-btn" data-type="curl">cURL Cards</button>
+                        <button class="slider-tab-btn" data-type="spi">Intro SPI</button>
+                    </div>
+                </header>
+                <main class="slider-main">
+                    <div class="slider-wrapper">
+                        <button id="slider-prev" class="slider-nav">❮</button>
+                        <div class="slider-content">
+                            <img id="slider-img" src="" alt="Slider Image">
+                        </div>
+                        <button id="slider-next" class="slider-nav">❯</button>
+                    </div>
+                    <div id="slider-counter" class="slider-counter">1 / 26</div>
+                </main>
+            </div>
+        </div> <!-- END SLIDER APP -->
+
+        <!-- CYBERTOOLKIT APP -->
+        <div id="app-toolkit" class="app-container" style="display: none;">
+            <div class="toolkit-layout">
+                <header class="toolkit-header">
+                    <h1 data-i18n="toolkit.title">🧰 CyberToolkit</h1>
+                    <p data-i18n="toolkit.desc">Decodifica, codifica y analiza payloads rápidamente (Base64, URL, JWT).</p>
+                </header>
+                <main class="toolkit-main">
+                    <div class="toolkit-panel">
+                        <label for="toolkit-input" data-i18n="toolkit.input.label">Entrada de Texto / Payload</label>
+                        <textarea id="toolkit-input" data-i18n-placeholder="toolkit.input.placeholder" placeholder="Pega aquí tu código Base64, token JWT o URL a codificar/decodificar..."></textarea>
+                    </div>
+                    <div class="toolkit-controls">
+                        <button id="btn-b64-enc" class="toolkit-btn">Base64 Encode</button>
+                        <button id="btn-b64-dec" class="toolkit-btn">Base64 Decode</button>
+                        <button id="btn-url-enc" class="toolkit-btn">URL Encode</button>
+                        <button id="btn-url-dec" class="toolkit-btn">URL Decode</button>
+                        <button id="btn-jwt-dec" class="toolkit-btn jwt-btn">Parse JWT</button>
+                    </div>
+                    <div class="toolkit-panel">
+                        <label for="toolkit-output" data-i18n="toolkit.output.label">Resultado</label>
+                        <textarea id="toolkit-output" readonly data-i18n-placeholder="toolkit.output.placeholder" placeholder="El resultado aparecerá aquí..."></textarea>
+                    </div>
+                </main>
+            </div>
+        </div> <!-- END CYBERTOOLKIT APP -->
+
+        <footer class="global-footer">
+            <div class="footer-left">
+                <div class="social-links">
+                    <a href="https://www.linkedin.com/in/alexandra-jimenez-4b6459167/" target="_blank" title="LinkedIn">
+                        <span class="social-icon">🔵</span> LinkedIn
+                    </a>
+                    <a href="https://www.tiktok.com/@SOYGEEKGIRL" target="_blank" title="TikTok">
+                        <span class="social-icon">🎵</span> TikTok
+                    </a>
+                    <a href="https://ko-fi.com/soygeekgirl" target="_blank" title="Invitame un café" class="kofi-link">
+                        <span class="social-icon">☕</span> Invitame un café
+                    </a>
+                </div>
+            </div>
+            <div class="footer-right">
+                <div class="disclaimer">
+                    <span data-i18n="footer.disclaimer">⚠️ Carácter educativo y de aprendizaje. No me hago responsable por el mal uso de esta información.</span>
+                </div>
+            </div>
+        </footer>
+    </div> <!-- END DESKTOP -->
+
+    <script src="https://unpkg.com/i18next@23.10.1/dist/umd/i18next.min.js"></script>
+    <script src="i18n_data.js"></script>
+    <script src="notes_data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

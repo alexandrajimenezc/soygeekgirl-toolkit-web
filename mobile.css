@@ -1,0 +1,175 @@
+/* mobile.css - Responsive Adjustments for <= 768px */
+
+@media (max-width: 768px) {
+
+    /* DOCK */
+    #dock {
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding: 0 10px;
+        -webkit-overflow-scrolling: touch;
+        white-space: nowrap;
+    }
+
+    .dock-btn {
+        padding: 8px 12px;
+        flex-shrink: 0;
+    }
+
+    .lang-switcher {
+        position: static;
+        margin-right: 15px;
+        flex-shrink: 0;
+    }
+
+    /* WIKI APP */
+    #app-wiki {
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    #wiki-sidebar {
+        width: 100%;
+        height: 250px;
+        /* fixed height layout helps flex-child scrolling */
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        flex-shrink: 0;
+    }
+
+    #wiki-categories {
+        padding: 5px 0;
+        overflow-y: auto;
+        /* ensure it scrolls */
+    }
+
+    #wiki-content {
+        padding: 0;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    #wiki-body {
+        margin: 10px;
+        padding: 15px;
+        width: auto;
+        /* Fit container */
+        font-size: 0.95rem;
+        /* Slightly smaller font for mobile readability */
+        word-wrap: break-word;
+        /* Ensure long words break */
+    }
+
+    .wiki-welcome h1 {
+        font-size: 1.8rem;
+    }
+
+    #wiki-body h1 {
+        font-size: 1.6em;
+    }
+
+    /* TERMINAL APP */
+    #app-terminal {
+        flex-direction: column;
+    }
+
+    #tutorial-panel {
+        width: 100%;
+        min-width: unset;
+        height: 35%;
+        /* Fixed ratio */
+        padding: 1rem;
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        flex-shrink: 0;
+    }
+
+    #terminal-panel {
+        height: 65%;
+    }
+
+    .terminal-body {
+        padding: 0.8rem;
+        font-size: 14px;
+    }
+
+    /* DORKS APP */
+    .dorks-header h1 {
+        font-size: 1.5rem;
+    }
+
+    .dorks-header p {
+        font-size: 0.9rem;
+    }
+
+    .dork-platforms {
+        padding: 0 10px;
+        gap: 5px;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+    }
+
+    .platform-btn {
+        padding: 6px 12px;
+        font-size: 0.8rem;
+    }
+
+    .dorks-grid {
+        grid-template-columns: 1fr;
+        /* 1 column on mobile */
+    }
+
+    .dorks-main {
+        padding: 15px;
+    }
+
+    /* TOOLKIT APP */
+    .toolkit-main {
+        padding: 15px;
+    }
+
+    .toolkit-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .toolkit-btn {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    /* SLIDER APP */
+    .slider-tabs {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .slider-wrapper {
+        flex-direction: column;
+    }
+
+    .slider-content img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    /* GLOBAL FOOTER */
+    .global-footer {
+        flex-direction: column;
+        height: auto;
+        padding: 15px;
+        gap: 15px;
+        text-align: center;
+        position: static;
+        /* Stack footer naturally on mobile if needed, or adjust padding */
+    }
+
+    .social-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    /* Adjust main app container if footer height changes */
+    /* .app-container { height: calc(100vh - ... ) } not needed if we rely on flex or let it behave naturally with footer */
+}
